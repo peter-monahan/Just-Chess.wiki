@@ -1,5 +1,6 @@
 # 1. Games
-## - Users can create a game with another user
+## Create
+As a logged in user, I want to be able to create and play a game with another user
 - Users can get a list of games they are currently in
 - Users can get a single game
 - Users can move their own pieces from the single game page if it is their turn
