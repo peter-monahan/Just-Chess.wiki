@@ -1,10 +1,21 @@
 # 1. Games
 ## Create
 As a logged in user, I want to be able to create and play a game with another user
-- Users can get a list of games they are currently in
-- Users can get a single game
-- Users can move their own pieces from the single game page if it is their turn
-- Users can forfeit a game, win a game, or lose a game at which point the game is finished/deleted
+### Acceptance Criteria: I should be able to...
+- Click a button on the home page to play a game with a random user that takes me to a 'waiting for other player' page
+- Click a button on a friend in my friends list to invite them to play a game with me
+- Click a button on the 'waiting for other player' page to play a bot if no users are available to play with
+
+## Read
+As a logged in user, I want to be able to see live updates to the game board as the game is played
+### Acceptance Criteria: I should be able to...
+- Click a button on the home page to take me to a list of games that I am currently playing
+- Click on an individual game to see the single game page with live updating
+
+## Update
+As a logged in user, I want to be able to move a piece when it is my turn
+### Acceptance Criteria: I should be able to...
+- Click a piece on the game board and make a valid move to another tile
 
 # 2. Messages
 - Users can directly message another user
