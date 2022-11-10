@@ -1,5 +1,3 @@
-## API Documentation
-
 ## All endpoints that require authentication
 
 All endpoints that require a current user to be logged in.
@@ -56,8 +54,6 @@ Returns the information about the current user that is logged in.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith"
     }
@@ -92,11 +88,8 @@ information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
-      "token": ""
     }
     ```
 
@@ -145,8 +138,6 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
       "username": "JohnSmith",
       "email": "john.smith@gmail.com",
       "password": "secret password"
@@ -162,11 +153,8 @@ user's information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
       "username": "JohnSmith",
       "email": "john.smith@gmail.com",
-      "token": ""
     }
     ```
 
@@ -215,20 +203,19 @@ user's information.
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
       }
     }
     ```
+# Games
 
-## Get all Songs
+## Get all of a users current games
 
-Returns all the songs.
+Returns all the games.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /songs
+  * URL: /games
   * Body: none
 
 * Successful Response
@@ -239,30 +226,27 @@ Returns all the songs.
 
     ```json
     {
-      "Songs":[
+      "Games":[
         {
           "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
+          "white_id": 1,
+          "black_id": 2,
+          "data": {'game data'},
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
         }
       ]
     }
     ```
 
-## Get all Songs created by the Current User
+## Get a single game
 
-Returns all the songs created by the current user.
+Returns a game.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /users/current/songs
+  * URL: /games/:game_id
   * Body: none
 
 * Successful Response
@@ -272,64 +256,17 @@ Returns all the songs created by the current user.
   * Body:
 
     ```json
-    {
-      "Songs": [
-        {
+       {
           "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
+          "white_id": 1,
+          "black_id": 2,
+          "data": {'game data'},
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
         }
-      ]
-    }
     ```
 
-## Get details of a Song from an id
-
-Returns the details of a song specified by its id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /songs/:songId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url",
-      "Artist": {
-        "id": 1,
-        "username": "JohnSmith",
-        "previewImage": "image url"
-      },
-      "Album": {
-        "id": 1,
-        "title": "Time",
-        "previewImage": "image url"
-      }
-    }
-    ```
-
-* Error response: Couldn't find a Song with the specified id
+* Error response: Couldn't find a Game with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -337,30 +274,26 @@ Returns the details of a song specified by its id.
 
     ```json
     {
-      "message": "Song couldn't be found",
+      "message": "Game couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Create a Song for an Album based on the Album's id
+## Create a Game request
 
-Creates and returns a new song.
+Creates a new game 
 
 * Require Authentication: true
-* Require proper authorization: Album must belong to the current user
 * Request
   * Method: POST
-  * URL: /albums/:albumId/songs
+  * URL: /games
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "imageUrl": "image url"
+      "opponent_id": "1" or null if a random opponent is desired
     }
     ```
 
@@ -373,35 +306,15 @@ Creates and returns a new song.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
+      "white_id": 1,
+      "black_id": 2,
+      "data": {'game data'},
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url"
     }
     ```
 
-* Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "title": "Song title is required",
-        "url": "Audio is required"
-      }
-    }
-    ```
-
-* Error response: Couldn't find an Album with the specified id
+* Error response: Couldn't find an opponent with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -409,30 +322,27 @@ Creates and returns a new song.
 
     ```json
     {
-      "message": "Album couldn't be found",
+      "message": "User couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Edit a Song
+## Edit a Game
 
-Updates and returns an existing song.
+Edits and Updates an existing game.
 
 * Require Authentication: true
-* Require proper authorization: Song must belong to the current user
 * Request
   * Method: PUT
-  * URL: /songs/:songId
+  * URL: /games/:game_id
   * Headers:
-    * Content-Type: application/json
+    * Content-Type: application/json?
   * Body:
 
     ```json
     {
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "imageUrl": "image url"
+      "type": "move",
+      "data": "{'new game data'}",
     }
     ```
 
@@ -444,57 +354,21 @@ Updates and returns an existing song.
 
     ```json
     {
-      "id": 1,
-      "userId": 1,
-      "albumId": 1,
-      "title": "Yesterday",
-      "description": "A song about the past.",
-      "url": "audio url",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00",
-      "previewImage": "image url"
+      "type": "move",
+      "data": {new game data},
     }
     ```
 
-* Error Response: Body validation error
-  * Status Code: 400
-  * Headers:
-    * Content-Type: application/json
-  * Body:
 
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "title": "Song title is required",
-        "url": "Audio is required"
-      }
-    }
-    ```
+## Forfeit a Game
 
-* Error response: Couldn't find a Song with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Song couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Delete a Song
-
-Deletes an existing song.
+Ends and deletes the game while giving your opponent the win.
 
 * Require Authentication: true
-* Require proper authorization: Song must belong to the current user
+* Require proper authorization: Game must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /songs/:songId
+  * URL: /games/:game_id
   * Body: none
 
 * Successful Response
@@ -510,7 +384,7 @@ Deletes an existing song.
     }
     ```
 
-* Error response: Couldn't find a Song with the specified id
+* Error response: Couldn't find a Game with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -518,12 +392,12 @@ Deletes an existing song.
 
     ```json
     {
-      "message": "Song couldn't be found",
+      "message": "Game couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Get all Albums
+## Get all Messages from a specific user to you
 
 Returns all the Albums.
 
