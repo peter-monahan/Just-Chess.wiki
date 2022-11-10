@@ -260,7 +260,7 @@ Returns a game.
           "id": 1,
           "white_id": 1,
           "black_id": 2,
-          "data": {'game data'},
+          "data": {"game data"},
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
         }
