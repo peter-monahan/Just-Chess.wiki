@@ -212,7 +212,7 @@ user's information.
 
 Returns all the games.
 
-* Require Authentication: false
+* Require Authentication: true
 * Request
   * Method: GET
   * URL: /games
