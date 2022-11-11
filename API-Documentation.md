@@ -396,6 +396,7 @@ Ends and deletes the game while giving your opponent the win.
       "statusCode": 404
     }
     ```
+# Messages
 
 ## Get Message history with a specific user
 
@@ -426,114 +427,19 @@ Ends and deletes the game while giving your opponent the win.
     }
     ```
 
-## Get all Albums created by the Current User
-
-Returns all the Albums created by the current user.
-
-* Require Authentication: true
-* Request
-  * Method: GET
-  * URL: /users/current/albums
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "Albums":[
-        {
-          "id": 1,
-          "userId": 1,
-          "title": "Time",
-          "description": "An album about time.",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-## Get details of an Album from an id
-
-Returns the details of an album specified by its id.
-
-* Require Authentication: false
-* Request
-  * Method: GET
-  * URL: /albums/:albumId
-  * Body: none
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "title": "Time",
-      "description": "An album about time.",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url",
-      "Artist": {
-        "id": 1,
-        "username": "JohnSmith",
-        "previewImage": "image url"
-      },
-      "Songs": [
-        {
-          "id": 1,
-          "userId": 1,
-          "albumId": 1,
-          "title": "Yesterday",
-          "description": "A song about the past.",
-          "url": "audio url",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-* Error response: Couldn't find an Album with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Album couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-## Create an Album
-
-Creates and returns a new album.
+## Send a Message to another user
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /albums
+  * URL: /messages/:user_id
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "title": "Time",
-      "description": "An album about time.",
-      "imageUrl": "image url"
+      "content": "Words words words"
     }
     ```
 
@@ -546,12 +452,11 @@ Creates and returns a new album.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "title": "Time",
-      "description": "An album about time.",
+      "sender_id": 1,
+      "receiver_id": 2,
+      "content": "Words words words",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
-      "previewImage": "image url"
     }
     ```
 
@@ -566,29 +471,27 @@ Creates and returns a new album.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "title": "Album title is required"
+        "content": "Content is required"
       }
     }
     ```
 
-## Edit an Album
+## Edit a Message
 
-Updates and returns an existing album.
+Updates and returns an existing message.
 
 * Require Authentication: true
-* Require proper authorization: Album must belong to the current user
+* Require proper authorization: Message must belong to the current user
 * Request
   * Method: PUT
-  * URL: /albums/:albumId
+  * URL: /messages/:message_id
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "title": "Time",
-      "description": "An album about time.",
-      "imageUrl": "image url"
+      "content": "Words words words",
     }
     ```
 
@@ -601,12 +504,11 @@ Updates and returns an existing album.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "title": "Time",
-      "description": "An album about time.",
+      "sender_id": 1,
+      "receiver_id": 2,
+      "content": "Words words words",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 20:00:00",
-      "previewImage": "image url"
     }
     ```
 
@@ -621,12 +523,12 @@ Updates and returns an existing album.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "title": "Album title is required"
+        "content": "Content is required"
       }
     }
     ```
 
-* Error response: Couldn't find an Album with the specified id
+* Error response: Couldn't find a Message with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -634,20 +536,20 @@ Updates and returns an existing album.
 
     ```json
     {
-      "message": "Album couldn't be found",
+      "message": "Message couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Delete an Album
+## Delete a Message
 
-Deletes an existing album.
+Deletes an existing message.
 
 * Require Authentication: true
 * Require proper authorization: Album must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /albums/:albumId
+  * URL: /messages/:message_id
   * Body: none
 
 * Successful Response
@@ -663,7 +565,7 @@ Deletes an existing album.
     }
     ```
 
-* Error response: Couldn't find an Album with the specified id
+* Error response: Couldn't find a message with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -671,7 +573,7 @@ Deletes an existing album.
 
     ```json
     {
-      "message": "Album couldn't be found",
+      "message": "Message couldn't be found",
       "statusCode": 404
     }
     ```
