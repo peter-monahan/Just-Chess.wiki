@@ -293,7 +293,7 @@ Creates a new game
 
     ```json
     {
-      "opponent_id": "1" or null if a random opponent is desired
+      "opponent_id": "1 or null if a random opponent is desired"
     }
     ```
 
@@ -308,7 +308,7 @@ Creates a new game
       "id": 1,
       "white_id": 1,
       "black_id": 2,
-      "data": {'game data'},
+      "data": {"game data"},
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
     }
@@ -355,7 +355,7 @@ Edits and Updates an existing game.
     ```json
     {
       "type": "move",
-      "data": {new game data},
+      "data": {"new game data"},
     }
     ```
 
@@ -397,14 +397,12 @@ Ends and deletes the game while giving your opponent the win.
     }
     ```
 
-## Get all Messages from a specific user to you
+## Get Message history with a specific user
 
-Returns all the Albums.
-
-* Require Authentication: false
+* Require Authentication: true
 * Request
   * Method: GET
-  * URL: /albums
+  * URL: /messages/:user_id
   * Body: none
 
 * Successful Response
@@ -415,15 +413,14 @@ Returns all the Albums.
 
     ```json
     {
-      "Albums": [
+      "Messages": [
         {
           "id": 1,
-          "userId": 1,
-          "title": "Time",
-          "description": "An album about time.",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
+          "sender_id": 1,
+          "receiver_id": 2,
+          "content": "Words words words",
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36"
         }
       ]
     }
