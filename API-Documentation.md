@@ -731,7 +731,7 @@ Returns all the friend requests that involve the current User.
 ## Delete a Friend Request
 
 * Require Authentication: true
-* Require proper authorization: Friend Request must have been sent by the current user
+* Require proper authorization: Friend Request must be associated with the current user
 * Request
   * Method: DELETE
   * URL: /friends/requests/:id
