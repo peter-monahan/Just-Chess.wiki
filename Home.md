@@ -1,1 +1,1 @@
-Welcome to the Just-Chess wiki!
+Welcome to the Chess-Friends wiki!
